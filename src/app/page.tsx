@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <>
       <SocialLinks />
-      <main className="relative z-10 bg-white">
+      <main className="paper relative z-10 bg-white">
         <div className="max-w-[1920px] m-auto">
           <Header />
           <Work />

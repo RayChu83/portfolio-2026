@@ -117,7 +117,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={cn(aeonikVariables, "font-sans", inter.variable)}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="paper min-h-full flex flex-col">
         {/* In `<body>` rather than `<head>`: Google reads JSON-LD from either,
             and a `<script>` placed in the head by React is the one thing Next
             cannot hoist there for us without `next/head`, which the App Router
