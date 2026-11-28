@@ -7,8 +7,6 @@ on:
       - "rag/**"
       - "src/lib/rag/**"
       - "scripts/eval-ask.mjs"
-      - "package.json"
-      - "package-lock.json"
       - ".github/workflows/ci.yml"
   workflow_dispatch:
   schedule:

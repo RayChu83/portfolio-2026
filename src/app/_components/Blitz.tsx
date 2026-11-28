@@ -7,15 +7,15 @@ import { CreditCard, IdBadge, AlarmClock } from "kubai-icons-react/duotone";
 import { Code, GitPullRequest, Mails } from "kubai-icons-react/line";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import blitzLogo from "../../../public/blitz/blitz_logo.jpeg";
-import dashboard from "../../../public/blitz/dashboard.png";
+import blitzLogo from "../../../public/blitz/blitz_logo.png";
+import BlitzShowcase from "./BlitzShowcase";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const HIGHLIGHTS = [
   {
     Icon: Code,
-    title: "Rebuilt 100+ pages for app migration",
+    title: "Rebuilt 100+ front-end pages for app migration",
     description:
       "Led strangler-fig front-end migration which maintained 99.9% uptime while rebuilding every page from scratch.",
   },
@@ -93,25 +93,7 @@ export default function Blitz() {
   return (
     <section className="w-full px-6 py-24 sm:px-12 lg:px-20 2xl:px-32">
       <div className="grid items-center gap-12 md:grid-cols-[minmax(0,65fr)_minmax(0,35fr)] md:gap-x-20 lg:gap-x-28">
-        <div className="relative isolate overflow-hidden rounded-[clamp(24px,4.2vw,60px)] [corner-shape:squircle] bg-[#e9defb] p-8 sm:p-12 lg:p-16">
-          {/* Decorative animated backdrop; the screenshot floats above it. */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10 blur-3xl"
-          >
-            <span className="absolute -left-[10%] -top-[10%] size-[65%] rounded-full bg-[#c9b3f5] motion-safe:animate-[showcase-drift-a_14s_ease-in-out_infinite]" />
-            <span className="absolute -bottom-[15%] -right-[10%] size-[70%] rounded-full bg-[#f0d9fb] motion-safe:animate-[showcase-drift-b_18s_ease-in-out_infinite]" />
-            <span className="absolute left-[30%] top-[35%] size-[45%] rounded-full bg-[#b9c4f7] motion-safe:animate-[showcase-drift-c_22s_ease-in-out_infinite]" />
-          </div>
-          <div className="relative mx-auto w-full max-w-[88%]">
-            <Image
-              src={dashboard}
-              alt="Blitz dashboard interface"
-              sizes="(min-width: 768px) 65vw, 100vw"
-              className="h-auto w-full rounded-[clamp(12px,2.1vw,30px)] [corner-shape:squircle] shadow-[0_10px_40px_-8px_rgba(0,0,0,0.10)] pointer-events-none"
-            />
-          </div>
-        </div>
+        <BlitzShowcase />
         <div ref={textRef} className="flex flex-col gap-4">
           <h2 className="font-aeonik-regular text-[clamp(1.5rem,2vw,3rem)] leading-[1.2] tracking-tight">
             <Image

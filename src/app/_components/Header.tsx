@@ -5,11 +5,30 @@ import gsap from "gsap";
 import { RetroComputer, ToyRobot } from "kubai-icons-react/duotone";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import blitzLogo from "../../../public/blitz/blitz_logo.jpeg";
+import blitzLogo from "../../../public/blitz/blitz_logo.png";
 import profileIcon from "../../../public/icon-192.png";
-import unleveredLogo from "../../../public/unlevered/unlevered_logo.jpeg";
+import unleveredLogo from "../../../public/unlevered/unlevered_logo.png";
+import { Tooltip } from "@/components/ui/tooltip-card";
+import BlitzShowcase from "./BlitzShowcase";
+import UnleveredShowcase from "./UnleveredShowcase";
+import ShowcaseWrapper from "./ShowcaseWrapper";
 
 gsap.registerPlugin(useGSAP);
+
+const PREVIOUS_COMPANIES = [
+  {
+    name: "Blitz",
+    domain: "useblitz.co",
+    logo: blitzLogo,
+    Showcase: BlitzShowcase,
+  },
+  {
+    name: "Unlevered",
+    domain: "unlevered.ai",
+    logo: unleveredLogo,
+    Showcase: UnleveredShowcase,
+  },
+];
 
 /**
  * The page's greeting, which cascades in line by line on load — each line
@@ -161,7 +180,7 @@ export default function Header() {
       </div>
       <section
         aria-labelledby="previously-built-at"
-        className="hero-sub mt-12 md:mt-0"
+        className="hero-sub relative z-20 mt-12 md:mt-0"
       >
         <p
           id="previously-built-at"
@@ -170,30 +189,32 @@ export default function Header() {
           Previously built at
         </p>
         <ul className="mt-4 font-aeonik-regular text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.15] text-neutral-500">
-          <li className="group flex flex-wrap items-baseline gap-x-[0.5em] transition-colors duration-200 hover:text-neutral-700 motion-reduce:transition-none">
-            <Image
-              src={blitzLogo}
-              alt=""
-              aria-hidden
-              className="-mr-[0.25em] inline-block size-[0.9em] self-center rounded-[22%] object-cover mix-blend-multiply saturate-0 transition-[filter] duration-200 group-hover:saturate-100 motion-reduce:transition-none"
-            />{" "}
-            Blitz{" "}
-            <span className="text-[0.4em] tracking-normal text-neutral-300 transition-colors duration-200 group-hover:text-neutral-400 motion-reduce:transition-none">
-              useblitz.co
-            </span>
-          </li>
-          <li className="group flex flex-wrap items-baseline gap-x-[0.5em] transition-colors duration-200 hover:text-neutral-700 motion-reduce:transition-none">
-            <Image
-              src={unleveredLogo}
-              alt=""
-              aria-hidden
-              className="-mr-[0.25em] inline-block size-[0.9em] self-center rounded-[22%] object-cover mix-blend-multiply saturate-0 transition-[filter] duration-200 group-hover:saturate-100 motion-reduce:transition-none"
-            />{" "}
-            Unlevered{" "}
-            <span className="text-[0.4em] tracking-normal text-neutral-300 transition-colors duration-200 group-hover:text-neutral-400 motion-reduce:transition-none">
-              unlevered.ai
-            </span>
-          </li>
+          {PREVIOUS_COMPANIES.map(({ name, domain, logo, Showcase }) => (
+            <li key={name}>
+              <Tooltip
+                containerClassName="group flex w-fit flex-wrap items-baseline gap-x-[0.5em] rounded-md outline-none transition-colors duration-200 hover:text-neutral-700 focus-visible:text-neutral-700 focus-visible:ring-2 focus-visible:ring-neutral-300 motion-reduce:transition-none"
+                content={
+                  <ShowcaseWrapper
+                    name={name}
+                    domain={domain}
+                    logo={logo}
+                    Showcase={Showcase}
+                  />
+                }
+              >
+                <Image
+                  src={logo}
+                  alt=""
+                  aria-hidden
+                  className="-mr-[0.25em] inline-block size-[0.9em] self-center rounded-[22%] object-cover mix-blend-multiply saturate-0 transition-[filter] duration-200 group-hover:saturate-100 group-focus-visible:saturate-100 motion-reduce:transition-none"
+                />{" "}
+                {name}{" "}
+                <span className="text-[0.4em] tracking-normal text-neutral-300 transition-colors duration-200 group-hover:text-neutral-400 group-focus-visible:text-neutral-400 motion-reduce:transition-none">
+                  {domain}
+                </span>
+              </Tooltip>
+            </li>
+          ))}
         </ul>
       </section>
     </header>

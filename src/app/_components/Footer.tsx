@@ -310,7 +310,6 @@ export default function Footer() {
             </Link>
           </div>
         </div>
-        <div aria-hidden className="footer-grain" />
       </footer>
     </>
   );
