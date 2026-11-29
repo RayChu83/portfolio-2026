@@ -123,7 +123,7 @@ function SidePanel({ open, onClose, chat }: PanelProps) {
         />
         <ChatLog messages={chat.messages} pending={chat.pending} />
         <Suggestions chat={chat} />
-        <Composer chat={chat} focusOnOpen={open} />
+        <Composer chat={chat} />
       </aside>
     </>
   );
@@ -182,19 +182,9 @@ function Suggestions({ chat }: { chat: AskChat }) {
   );
 }
 
-function Composer({
-  chat,
-  focusOnOpen = false,
-}: {
-  chat: AskChat;
-  focusOnOpen?: boolean;
-}) {
+function Composer({ chat }: { chat: AskChat }) {
   const [value, setValue] = useState("");
   const ref = useRef<HTMLTextAreaElement>(null);
-
-  useEffect(() => {
-    if (focusOnOpen) ref.current?.focus({ preventScroll: true });
-  }, [focusOnOpen]);
 
   const resize = () => {
     const el = ref.current;

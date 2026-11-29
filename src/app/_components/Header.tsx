@@ -190,7 +190,7 @@ export default function Header() {
         </p>
         <ul className="mt-4 font-aeonik-regular text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.15] text-neutral-500">
           {PREVIOUS_COMPANIES.map(({ name, domain, logo, Showcase }) => (
-            <li key={name}>
+            <li key={name} className="select-none">
               <Tooltip
                 containerClassName="group flex w-fit flex-wrap items-baseline gap-x-[0.5em] rounded-md outline-none transition-colors duration-200 hover:text-neutral-700 focus-visible:text-neutral-700 focus-visible:ring-2 focus-visible:ring-neutral-300 motion-reduce:transition-none"
                 content={

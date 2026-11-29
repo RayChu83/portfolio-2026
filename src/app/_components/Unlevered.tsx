@@ -14,22 +14,24 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const HIGHLIGHTS = [
   {
+    Icon: Layers,
+    title: "Chunked filing summaries split by sections, 60% faster.",
+    description:
+      "Replaced a single prompt workflow with chunked calls split by filing sections, decreasing summary time 60% and reducing context window usage by 70%.",
+  },
+  {
     Icon: Database,
-    title: "AI Prompt Cache reducing 3% token usage",
+    title:
+      "Built a Cache layer for filing summaries, preventing repeat LLM calls",
     description:
       "Stored retrieved financial filing summary responses into MongoDB so future requests can be served by the cache directly.",
   },
   {
-    Icon: Layers,
-    title: "AI Prompt chunking for financial filing summaries",
-    description:
-      "Chunked SEC filings by their sections, decreasing summarizing time 60% and reducing context window usage by 70%.",
-  },
-  {
     Icon: Globe,
-    title: "Client side caching decreasing 13% back-end API calls",
+    title:
+      "Developed client-side caching of API responses, 13% less back-end API calls",
     description:
-      "Cached fetched financial data on the browser which eliminated 700ms of additional fetch latency.",
+      "Cached fetched financial data on vanilla React.js front-end which eliminated 700ms of additional fetch latency and 13% of redundant back-end API queries.",
   },
 ];
 
@@ -144,9 +146,15 @@ export default function Unlevered() {
       </div>
       <div className="mt-[7.5dvh] grid grid-cols-1 gap-x-12 gap-y-14 md:grid-cols-3">
         {HIGHLIGHTS.map(({ Icon, title, description }) => (
-          <div key={title} className="flex flex-col gap-6">
-            <Icon size="2.5rem" color="#404040" trigger="none" aria-hidden />
-            <h3 className="font-aeonik-regular text-[clamp(1.5rem,2vw,2.25rem)] leading-[1.15] tracking-tight text-neutral-500">
+          <div key={title} className="flex flex-col">
+            <Icon
+              size="2.5rem"
+              color="#404040"
+              trigger="none"
+              aria-hidden
+              className="mb-6"
+            />
+            <h3 className="font-aeonik-regular text-[clamp(1.5rem,2vw,2.25rem)] leading-[1.15] tracking-tight text-neutral-500 mb-3">
               {title}
             </h3>
             <p className="font-aeonik-regular text-[clamp(0.875rem,1.15vw,1.125rem)] leading-relaxed tracking-tight text-neutral-400">
@@ -180,7 +188,7 @@ export default function Unlevered() {
               src={unleveredLogo}
               alt=""
               aria-hidden
-              className="absolute -bottom-1 -right-1 size-4 rounded-[5px] object-cover ring-2 ring-neutral-100 sm:size-[1.125rem] md:size-5 md:rounded-md"
+              className="absolute -bottom-1 -right-1 size-4 rounded-[5px] object-cover ring-3 ring-white sm:size-[1.125rem] md:size-5 rounded-full bg-white"
             />
           </div>
           <div className="flex flex-col font-aeonik-regular tracking-tight">

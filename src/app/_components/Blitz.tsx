@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CreditCard, IdBadge, AlarmClock } from "kubai-icons-react/duotone";
-import { Code, GitPullRequest, Mails } from "kubai-icons-react/line";
+import { Code, GitPullRequest, Sparkles } from "kubai-icons-react/line";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import blitzLogo from "../../../public/blitz/blitz_logo.png";
@@ -15,21 +15,22 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const HIGHLIGHTS = [
   {
     Icon: Code,
-    title: "Rebuilt 100+ front-end pages for app migration",
+    title: "Led front-end app migration for 2,000 user payments platform",
     description:
-      "Led strangler-fig front-end migration which maintained 99.9% uptime while rebuilding every page from scratch.",
+      "Developed on a strangler-fig front-end migration which maintained 99.9% uptime while rebuilding every page from scratch.",
+  },
+  {
+    Icon: Sparkles,
+    title:
+      "Built AI Classification layer, identifying 8% more paid opportunities",
+    description:
+      "Identified 8% more paid sponsorships for creator inboxes, routing collaboration offers into an AI Negotiator Agent.",
   },
   {
     Icon: GitPullRequest,
-    title: "Implemented internal Agent Code-Reviews",
+    title: "Integrated internal Agent Code-Reviews within CI pipeline",
     description:
       "Connected LLM Agent reviewer within CI pipeline on incoming pull requests helping reduce code reviews by 2 days.",
-  },
-  {
-    Icon: Mails,
-    title: "AI Classification layer identifying 8% more paid opportunities",
-    description:
-      "Identified 8% more paid sponsorships for creator inboxes, routing collaboration offers into an AI Negotiator Agent.",
   },
 ];
 
@@ -142,9 +143,15 @@ export default function Blitz() {
       </div>
       <div className="mt-[7.5dvh] grid grid-cols-1 gap-x-12 gap-y-14 md:grid-cols-3">
         {HIGHLIGHTS.map(({ Icon, title, description }) => (
-          <div key={title} className="flex flex-col gap-6">
-            <Icon size="2.5rem" color="#404040" trigger="none" aria-hidden />
-            <h3 className="font-aeonik-regular text-[clamp(1.5rem,2vw,2.25rem)] leading-[1.15] tracking-tight text-neutral-500">
+          <div key={title} className="flex flex-col">
+            <Icon
+              size="2.5rem"
+              color="#404040"
+              trigger="none"
+              aria-hidden
+              className="mb-6"
+            />
+            <h3 className="font-aeonik-regular text-[clamp(1.5rem,2vw,2.25rem)] leading-[1.15] tracking-tight text-neutral-500 mb-3">
               {title}
             </h3>
             <p className="font-aeonik-regular text-[clamp(0.875rem,1.15vw,1.125rem)] leading-relaxed tracking-tight text-neutral-400">

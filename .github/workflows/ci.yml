@@ -7,7 +7,6 @@ on:
       - "rag/**"
       - "src/lib/rag/**"
       - "scripts/eval-ask.mjs"
-      - ".github/workflows/ci.yml"
   workflow_dispatch:
   schedule:
     - cron: "0 14 1,15 * *"
