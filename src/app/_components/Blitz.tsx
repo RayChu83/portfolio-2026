@@ -15,7 +15,8 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const HIGHLIGHTS = [
   {
     Icon: Code,
-    title: "Led front-end app migration for 2,000 user payments platform",
+    title:
+      "Led front-end app migration for 2,000 user payments platform (Web + iOS)",
     description:
       "Developed on a strangler-fig front-end migration which maintained 99.9% uptime while rebuilding every page from scratch.",
   },
