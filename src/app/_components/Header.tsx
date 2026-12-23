@@ -3,8 +3,9 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { RetroComputer, ToyRobot } from "kubai-icons-react/duotone";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useRef, useState } from "react";
+import amazonLogo from "../../../public/amazon/Amazon_icon.png";
 import blitzLogo from "../../../public/blitz/blitz_logo.png";
 import profileIcon from "../../../public/icon-192.png";
 import unleveredLogo from "../../../public/unlevered/unlevered_logo.png";
@@ -29,6 +30,39 @@ const PREVIOUS_COMPANIES = [
     Showcase: UnleveredShowcase,
   },
 ];
+
+const SECTION_LABEL_CLASS =
+  "text-[clamp(0.875rem,1.15vw,1.125rem)] tracking-tight text-neutral-500";
+const COMPANY_LIST_CLASS =
+  "mt-4 font-aeonik-regular text-[1.75rem] lg:text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.15] text-neutral-500";
+const COMPANY_ROW_CLASS =
+  "group flex w-fit flex-wrap items-baseline gap-x-[0.5em] transition-colors duration-200 hover:text-neutral-700 motion-reduce:transition-none";
+
+/** A company's logo, name and domain. Expects a `COMPANY_ROW_CLASS` parent. */
+function CompanyLabel({
+  name,
+  domain,
+  logo,
+}: {
+  name: string;
+  domain: string;
+  logo: StaticImageData;
+}) {
+  return (
+    <>
+      <Image
+        src={logo}
+        alt=""
+        aria-hidden
+        className="-mr-[0.25em] inline-block size-[0.9em] self-center rounded-[22%] object-cover mix-blend-multiply saturate-0 transition-[filter] duration-200 group-hover:saturate-100 group-focus-visible:saturate-100 motion-reduce:transition-none"
+      />{" "}
+      {name}{" "}
+      <span className="text-[0.4em] tracking-normal text-neutral-300 transition-colors duration-200 group-hover:text-neutral-400 group-focus-visible:text-neutral-400 motion-reduce:transition-none">
+        {domain}
+      </span>
+    </>
+  );
+}
 
 /**
  * The page's greeting, which cascades in line by line on load — each line
@@ -131,11 +165,11 @@ export default function Header() {
   return (
     <header
       ref={ref}
-      className="pt-[25dvh] px-6 sm:px-12 lg:px-20 2xl:px-32 grid grid-cols-1 content-start items-center md:grid-cols-2 md:gap-x-12"
+      className="pt-[25dvh] px-6 sm:px-12 lg:px-20 2xl:px-32 grid grid-cols-1 content-start items-center lg:grid-cols-2 lg:gap-x-12"
     >
       <div className="@container">
         <h1 className="text-left font-aeonik-regular tracking-tighter flex flex-col">
-          <span className="text-neutral-900 whitespace-nowrap leading-[1.2] text-[clamp(1.25rem,9.5cqw,3.5rem)] md:text-[clamp(1.25rem,9.5cqw,5rem)]">
+          <span className="text-neutral-900 whitespace-nowrap leading-[1.2] text-[clamp(1.25rem,9.5cqw,3.5rem)] lg:text-[clamp(1.25rem,9.5cqw,5rem)]">
             <span className="hero-word inline-block">Ray</span>{" "}
             <span className="hero-word inline-block">Chu</span>{" "}
             <Image
@@ -147,7 +181,7 @@ export default function Header() {
             <span className="hero-word inline-block">is</span>{" "}
             <span className="hero-word inline-block">a</span>{" "}
           </span>{" "}
-          <span className="text-neutral-900 whitespace-nowrap leading-[1.2] text-[clamp(1.25rem,9.5cqw,3.5rem)] md:text-[clamp(1.25rem,9.5cqw,5rem)]">
+          <span className="text-neutral-900 whitespace-nowrap leading-[1.2] text-[clamp(1.25rem,9.5cqw,3.5rem)] lg:text-[clamp(1.25rem,9.5cqw,5rem)]">
             <span className="hero-word inline-block">Software</span>{" "}
             <span className="whitespace-nowrap">
               <span className="hero-word inline-block">Engineer</span>{" "}
@@ -161,7 +195,7 @@ export default function Header() {
               />
             </span>
           </span>{" "}
-          <span className="text-neutral-900 whitespace-nowrap leading-[1.2] text-[clamp(1.25rem,9.5cqw,3.5rem)] md:text-[clamp(1.25rem,9.5cqw,5rem)]">
+          <span className="text-neutral-900 whitespace-nowrap leading-[1.2] text-[clamp(1.25rem,9.5cqw,3.5rem)] lg:text-[clamp(1.25rem,9.5cqw,5rem)]">
             <span className="hero-word inline-block">Building</span>{" "}
             <span className="hero-word inline-block">with</span>{" "}
             <span className="whitespace-nowrap">
@@ -178,45 +212,48 @@ export default function Header() {
           </span>
         </h1>
       </div>
-      <section
-        aria-labelledby="previously-built-at"
-        className="hero-sub relative z-20 mt-12 md:mt-0"
-      >
-        <p
-          id="previously-built-at"
-          className="text-[clamp(0.875rem,1.15vw,1.125rem)] tracking-tight text-neutral-500"
-        >
-          Previously built at
-        </p>
-        <ul className="mt-4 font-aeonik-regular text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.15] text-neutral-500">
-          {PREVIOUS_COMPANIES.map(({ name, domain, logo, Showcase }) => (
-            <li key={name} className="select-none">
-              <Tooltip
-                containerClassName="group flex w-fit flex-wrap items-baseline gap-x-[0.5em] rounded-md outline-none transition-colors duration-200 hover:text-neutral-700 focus-visible:text-neutral-700 focus-visible:ring-2 focus-visible:ring-neutral-300 motion-reduce:transition-none"
-                content={
-                  <ShowcaseWrapper
-                    name={name}
-                    domain={domain}
-                    logo={logo}
-                    Showcase={Showcase}
-                  />
-                }
-              >
-                <Image
-                  src={logo}
-                  alt=""
-                  aria-hidden
-                  className="-mr-[0.25em] inline-block size-[0.9em] self-center rounded-[22%] object-cover mix-blend-multiply saturate-0 transition-[filter] duration-200 group-hover:saturate-100 group-focus-visible:saturate-100 motion-reduce:transition-none"
-                />{" "}
-                {name}{" "}
-                <span className="text-[0.4em] tracking-normal text-neutral-300 transition-colors duration-200 group-hover:text-neutral-400 group-focus-visible:text-neutral-400 motion-reduce:transition-none">
-                  {domain}
-                </span>
-              </Tooltip>
+      <div className="hero-sub relative z-20 mt-12 flex flex-col gap-8 lg:mt-0 lg:gap-10">
+        <section aria-labelledby="incoming-summer-2027">
+          <p id="incoming-summer-2027" className={SECTION_LABEL_CLASS}>
+            Incoming Summer 2027
+          </p>
+          <ul className={COMPANY_LIST_CLASS}>
+            <li className="select-none">
+              <div className={COMPANY_ROW_CLASS}>
+                <CompanyLabel
+                  name="Amazon"
+                  domain="amazon.com"
+                  logo={amazonLogo}
+                />
+              </div>
             </li>
-          ))}
-        </ul>
-      </section>
+          </ul>
+        </section>
+        <section aria-labelledby="previously-built-at">
+          <p id="previously-built-at" className={SECTION_LABEL_CLASS}>
+            Previously built at
+          </p>
+          <ul className={COMPANY_LIST_CLASS}>
+            {PREVIOUS_COMPANIES.map(({ name, domain, logo, Showcase }) => (
+              <li key={name} className="select-none">
+                <Tooltip
+                  containerClassName={`${COMPANY_ROW_CLASS} rounded-md outline-none focus-visible:text-neutral-700 focus-visible:ring-2 focus-visible:ring-neutral-300`}
+                  content={
+                    <ShowcaseWrapper
+                      name={name}
+                      domain={domain}
+                      logo={logo}
+                      Showcase={Showcase}
+                    />
+                  }
+                >
+                  <CompanyLabel name={name} domain={domain} logo={logo} />
+                </Tooltip>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </header>
   );
 }
