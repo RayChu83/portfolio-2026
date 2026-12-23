@@ -94,7 +94,7 @@ export default function Blitz() {
 
   return (
     <section className="w-full px-6 py-24 sm:px-12 lg:px-20 2xl:px-32">
-      <div className="grid items-center gap-12 md:grid-cols-[minmax(0,65fr)_minmax(0,35fr)] md:gap-x-20 lg:gap-x-28">
+      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)] md:gap-x-20 lg:gap-x-28">
         <BlitzShowcase />
         <div ref={textRef} className="flex flex-col gap-4">
           <h2 className="font-aeonik-regular text-[clamp(1.5rem,2vw,3rem)] leading-[1.2] tracking-tight">
