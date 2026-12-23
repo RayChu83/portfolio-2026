@@ -2,7 +2,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { openai } from "@ai-sdk/openai";
 import { generateText, jsonSchema, Output } from "ai";
-import { MISSING_MESSAGE, REFUSAL_MESSAGE, REPLY_KINDS, type Exchange, type Reply } from "./config.ts";
+import {
+  MISSING_MESSAGE,
+  REFUSAL_MESSAGE,
+  REPLY_KINDS,
+  type Exchange,
+  type Reply,
+} from "./config.ts";
 import { formatHistory } from "./history.ts";
 
 /** Reasoning tokens count against this cap, so it must leave room for them at low effort. */
@@ -13,7 +19,11 @@ const RAG_DIR = join(process.cwd(), "rag");
 const CORPUS = readdirSync(RAG_DIR)
   .filter((file) => file.endsWith(".md"))
   .sort()
-  .map((file) => readFileSync(join(RAG_DIR, file), "utf8").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "").trim())
+  .map((file) =>
+    readFileSync(join(RAG_DIR, file), "utf8")
+      .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "")
+      .trim(),
+  )
   .join("\n\n");
 
 const SYSTEM_PROMPT = `You answer questions about the owner of this portfolio website. You are not a general assistant.
@@ -64,7 +74,7 @@ export async function answerQuestion(
   abortSignal: AbortSignal,
 ): Promise<Reply> {
   const result = await generateText({
-    model: openai("gpt-5-mini"),
+    model: openai("gpt-6-luna"),
     system: SYSTEM_PROMPT,
     prompt: buildPrompt(question, history),
     output: Output.object({ schema: REPLY_SCHEMA, name: "reply" }),
