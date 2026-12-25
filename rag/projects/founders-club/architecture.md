@@ -1,39 +1,29 @@
-# [Project Name]: Architecture
+# Founders Club Website: Architecture
 
 > Guideline: How the system fits together. Reasons for choices belong in technical-decisions.md.
 
 ## System overview
 
-[A short description of the major components and how they connect.]
+A Next.js website backed by Supabase.
 
 ## Frontend
 
-[Framework, rendering approach, state management.]
+Next.js with TypeScript.
 
 ## Backend
 
-[Runtime, framework, services.]
+Supabase.
 
 ## Database design
 
-[Database, key tables or collections, relationships.]
-
 ## Authentication
-
-[Auth provider and flow.]
 
 ## APIs
 
-[Internal and public endpoints.]
-
 ## External integrations
-
-- [Service]: [What it is used for]
 
 ## Data flow
 
-[How data moves through the system for the main use case.]
-
 ## Infrastructure
 
-[Hosting, deployment, CI/CD.]
+Hosted on Vercel.

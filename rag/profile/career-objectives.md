@@ -4,20 +4,14 @@
 
 ## Short-term ambitions
 
-- [Goal for the next one to two years]
+- Expand beyond front-end engineering
 
 ## Long-term ambitions
 
-- [Goal for the next five or more years]
+- Learn to build reliable systems used by millions
 
 ## Industries of interest
 
-- [Industry]
-
 ## Desired responsibilities
 
-- [Responsibility]
-
 ## Problems I want to solve
-
-- [Type of problem]

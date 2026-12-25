@@ -1,23 +1,18 @@
-# [Project Name]: Implementation
+# Syllabus to Calendar: Implementation
 
 > Guideline: How the main features actually work.
 
 ## Core features
 
-- [Feature]: [What it does]
+- Syllabus parsing: extracts deadlines from uploaded PDF syllabi
+- Calendar sync: adds the deadlines to Google Calendar
 
 ## Implementation details
 
-[How the key features are built.]
+Raw PDF text is extracted and preprocessed before the LLM call, which reduces input tokens. The LLM returns structured JSON, and events are created with direct Calendar API requests.
 
 ## Algorithms and data structures
 
-[Notable algorithms or data structures and why they were used.]
-
 ## Security considerations
 
-[How secrets, user data, and tokens are protected.]
-
 ## Testing strategy
-
-[What is tested, how, and with which tools.]

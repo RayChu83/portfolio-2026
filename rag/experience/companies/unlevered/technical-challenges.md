@@ -1,13 +1,19 @@
-# [Company Name]: Technical Challenges
+# Unlevered: Technical Challenges
 
 > Guideline: Hard engineering problems at this company and how the owner reasoned through them.
 
-## Challenge: [Short title]
+## Challenge: SEC filings blocked by CORS
 
-- **Problem:** [The complex problem encountered.]
-- **Constraints:** [Time, legacy systems, scale, team, and so on.]
-- **Alternatives considered:** [Options weighed and why each was rejected.]
-- **Solution implemented:** [What was done and the owner's part in it.]
-- **Lessons learned:** [What the owner took away.]
+- **Problem:** Filings could not be displayed directly from the SEC website.
+- **Constraints:** Users needed the original filing beside the AI summary.
+- **Alternatives considered:**
+- **Solution implemented:** Proposed self-hosting filings on S3 with LRU cache eviction.
+- **Lessons learned:** Later found this is standard practice at similar companies.
 
-<!-- Repeat the section above for each challenge. -->
+## Challenge: High token use in filing summaries
+
+- **Problem:** Each analysis of a filing used too many tokens.
+- **Constraints:**
+- **Alternatives considered:**
+- **Solution implemented:** Cached finished summaries, then split filings by section into separate AI calls.
+- **Lessons learned:**

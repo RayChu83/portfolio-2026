@@ -1,32 +1,26 @@
-# [Project Name]: Overview
+# Syllabus to Calendar: Overview
 
 > Guideline: What the project is and why it exists.
 
 ## Purpose
 
-[What the project does.]
+Extracts deadlines and final exam dates from uploaded PDF syllabi and syncs them to Google Calendar.
 
 ## Problem being solved
 
-[The problem and who has it.]
+Students enter course deadlines into their calendars by hand.
 
 ## Target audience
 
-[Who the project is for.]
+Students.
 
 ## Motivation
 
-[Why the owner built it.]
-
 ## Development timeline
-
-- **[Date]:** [Milestone]
 
 ## Collaborators
 
-[Solo, or collaborators and the owner's role among them.]
-
 ## Links
 
-- **Repository:** [URL]
-- **Live demo:** [URL]
+- **Repository:**
+- **Live demo:** https://syllabustocalendar.com/

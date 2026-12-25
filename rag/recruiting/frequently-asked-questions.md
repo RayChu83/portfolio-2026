@@ -4,30 +4,24 @@
 
 ## Are you currently looking for internships?
 
-[Short answer.] See: recruiting/availability.md
+Summer 2027 is committed to Amazon. See: recruiting/availability.md
 
 ## When do you graduate?
 
-[Short answer.] See: education/academic-background.md
+June 2028 at the earliest. See: education/academic-background.md
 
 ## Are you more interested in frontend or backend engineering?
 
-[Short answer.] See: profile/career-objectives.md
+Experience centers on front-end work, with a goal of expanding beyond it. See: profile/career-objectives.md
 
 ## What is your strongest programming language?
 
-[Short answer.] See: skills/languages-and-frameworks.md
-
 ## Are you open to working at early-stage startups?
-
-[Short answer.] See: recruiting/role-preferences.md
 
 ## What differentiates you from other software engineers?
 
-[Short answer.] See: profile/biography.md
+A mix of design and engineering skills. See: profile/biography.md
 
 ## What is the best way to contact you?
 
-[Short answer.] See: profile/contact-and-links.md
-
-<!-- Add more anticipated questions in the same format. -->
+Email (chu.ray1219@gmail.com) and LinkedIn are both available. See: profile/contact-and-links.md

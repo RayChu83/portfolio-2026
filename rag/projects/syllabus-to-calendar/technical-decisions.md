@@ -1,14 +1,12 @@
-# [Project Name]: Technical Decisions
+# Syllabus to Calendar: Technical Decisions
 
 > Guideline: Why each major choice was made, so the chatbot can answer "why X instead of Y?".
 
-## Decision: [e.g. Database choice]
+## Decision: Fixed pipeline instead of an AI agent
 
-- **Choice:** [What was chosen]
-- **Alternatives considered:** [Other options]
-- **Reasoning:** [Why this option won]
-- **Trade-offs:** [What was given up]
-- **Constraints:** [Limits that shaped the decision]
-- **Would I choose it again?** [Yes or no, and why]
-
-<!-- Repeat the section above for each decision. -->
+- **Choice:** Extract text first, have an LLM return structured JSON, then call the Google Calendar API directly.
+- **Alternatives considered:** An AI agent handling the whole flow, using Google's MCP.
+- **Reasoning:** A full agent was overkill for automating calendar entry and wasted tokens.
+- **Trade-offs:**
+- **Constraints:**
+- **Would I choose it again?**

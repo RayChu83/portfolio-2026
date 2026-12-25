@@ -4,4 +4,5 @@
 
 | Project | Description | Technologies | Status | Links |
 | --- | --- | --- | --- | --- |
-| [Name] | [One sentence] | [Technologies] | [Active, complete, archived] | [Repo, demo] |
+| Syllabus to Calendar | Turns PDF syllabi into Google Calendar deadlines using an LLM. | Next.js, TypeScript, Supabase, LangChain | | https://syllabustocalendar.com/ |
+| Founders Club website | Events and RSVP site for Hunter College's Founders Club. | Next.js, TypeScript, Supabase | | https://hunterfounders.vercel.app/ |

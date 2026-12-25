@@ -4,24 +4,8 @@
 
 ## Motivations
 
-[What gets the owner out of bed.]
-
-## Work ethic
-
-[How the owner approaches work.]
-
-## Core values
-
-- [Value]: [What it means in practice]
-
-## Curiosity
-
-[What the owner is curious about and how it shows.]
+Using design experience to build something that works.
 
 ## Professional aspirations
 
-[The kind of professional the owner wants to become.]
-
-## What makes work meaningful
-
-[What makes work feel worthwhile.]
+Learn to build reliable systems used by millions.

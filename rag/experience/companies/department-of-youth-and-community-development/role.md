@@ -1,26 +1,29 @@
-# [Company Name]: Role
+# Department of Youth and Community Development: Role
 
 > Guideline: The facts of the position. One folder per company, internship, freelance engagement, or significant experience.
 
 ## Company
 
-[What the company does, its industry and size.]
+New York, NY. The work was on a government-affiliated service.
 
 ## Position
 
-- **Job title:** [Title]
-- **Employment dates:** [Start - End]
-- **Employment type:** [Full-time, internship, freelance]
-- **Team:** [Team name and size]
+- **Job title:** Quality Assurance Analyst Intern
+- **Employment dates:** June 2025 - August 2025
+- **Employment type:** Internship
+- **Team:** QA Team
 
 ## Responsibilities
 
-- [Responsibility]
+- Manual and automated testing of an internal CRM platform migration
+- Accessibility and performance testing
+- Documenting test cases and bugs for software engineers
 
 ## Technologies used
 
-- [Technology]
+- Microsoft Azure DevOps
+- Web Content Accessibility Guidelines (WCAG)
 
 ## Scope of ownership
 
-[What the owner personally owned versus what the team owned.]
+Led software accessibility testing and assisted other QA engineers with performance testing.

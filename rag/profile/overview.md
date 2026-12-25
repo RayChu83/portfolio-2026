@@ -4,19 +4,21 @@
 
 ## Identity
 
-- **Name:** [Full name]
-- **Professional title:** [e.g. Software Engineer]
-- **Location:** [City, region]
+- **Name:** Ray Chu
+- **Professional title:** Software Engineer
+- **Location:** New York City, NY
 
 ## Current status
 
-- **University:** [University name]
-- **Employment status:** [e.g. Student, intern at X, open to internships]
+- **University:** Hunter College
+- **Employment status:** Student. Incoming Software Engineer Intern at Amazon, Summer 2027.
 
 ## Engineering specializations
 
-- [Specialization]
+- Front-end engineering
+- User interface design
+- Building with AI
 
 ## Professional summary
 
-[Two or three sentences summarizing the owner professionally.]
+Computer Science student at Hunter College who builds software with careful UI design. Has interned at Blitz, Unlevered and the Department of Youth and Community Development.

@@ -4,28 +4,34 @@
 
 ## Version control
 
-- **[Tool]:** [Level, where used]
+- **Git and GitHub:** Blitz pull requests and merge conflict resolution
 
 ## Cloud providers and deployment platforms
 
-- **[Tool]:** [Level, where used]
+- **AWS (S3):** Unlevered filing storage
+- **DigitalOcean:** Checking application logs at Blitz
+- **Vercel:** Founders Club website hosting
 
 ## CI/CD
 
-- **[Tool]:** [Level, where used]
+- **GitHub Actions:** Blitz code review job
 
 ## Databases
 
-- **[Tool]:** [Level, where used]
+- **MongoDB:** Unlevered summary cache
+- **Supabase:** Syllabus to Calendar and Founders Club website
 
 ## Development tools
 
-- **[Tool]:** [Level, where used]
+- **Figma:** Unlevered front-end mockups
+- **Expo:** Blitz iOS app
+- **Adobe Photoshop:** Adobe Certified Professional
+- **Azure DevOps:** Bug tracking in QA
 
 ## Testing libraries
 
-- **[Tool]:** [Level, where used]
-
 ## Monitoring tools
 
-- **[Tool]:** [Level, where used]
+## Also listed on the résumé
+
+DynamoDB, Firebase, Azure, Docker, Doppler

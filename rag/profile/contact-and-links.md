@@ -4,18 +4,17 @@
 
 ## Preferred contact method
 
-[Method and why.]
-
 ## Contact
 
-- **Professional email:** [Email]
+- **Professional email:** chu.ray1219@gmail.com
 
 ## Profiles
 
-- **LinkedIn:** [URL]
-- **GitHub:** [URL]
-- **Portfolio website:** [URL]
+- **LinkedIn:** https://www.linkedin.com/in/raychu83/
+- **GitHub:** https://github.com/RayChu83
+- **Portfolio website:** https://raychu.info
 
 ## Public project links
 
-- **[Project name]:** [URL]
+- **Syllabus to Calendar:** https://syllabustocalendar.com/
+- **Founders Club website:** https://hunterfounders.vercel.app/
