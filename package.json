@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "generate:map": "node scripts/generate-map.mjs",
-    "eval:ask": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/eval-ask.mjs"
+    "eval:ask": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/eval-ask.mjs",
+    "eval:ask:only": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/eval-ask.mjs --only"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.111",

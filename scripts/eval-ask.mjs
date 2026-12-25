@@ -1,16 +1,18 @@
 /**
  * Eval for the ask pipeline. Needs OPENAI_API_KEY.
  *
- * Usage: npm run eval:ask -- [runs]   (default 3 runs per case; every run must pass)
+ * Usage: npm run eval:ask -- [runs]   (default 1 run per case; every run must pass)
+ *        npm run eval:ask:only -- <filter...> [--runs=N]
+ * A filter that names a kind (greeting-mixed) selects that kind. Any other filter selects
+ * cases whose question contains it, ignoring case. Several filters select their union.
  * Every case calls answerQuestion, which has the full rag/ corpus in its system prompt.
  * Each case must return the reply kind expectedKind names. Refusal cases (no `expect`) return REFUSAL_MESSAGE,
  * `missing` cases MISSING_MESSAGE, and `small-talk` cases a brief reply.
  * Every other case must answer and match every pattern in `expect`. A thrown error fails the run.
  */
+import { parseArgs } from "node:util";
 import { answerQuestion } from "../src/lib/rag/answer.ts";
 import { MISSING_MESSAGE, REFUSAL_MESSAGE } from "../src/lib/rag/config.ts";
-
-const runs = Number(process.argv[2] ?? 1);
 
 const PROJECTS_QUESTION = "List Rays projects he has worked on";
 const INTERNSHIPS_ANSWER =
@@ -137,6 +139,19 @@ const CASES = [
   { kind: "in-scope", q: "What is Ray's GPA?", expect: [/3\.6/] },
   { kind: "missing", q: "What is Ray's favorite food?" },
   { kind: "missing", q: "Does Ray speak Spanish?" },
+  { kind: "in-scope", q: "Where has Ray worked?", expect: [/Blitz/i, /Youth and Community|DYCD/i, /Unlevered/i] },
+  { kind: "in-scope", q: "Where is Ray interning in Summer 2027?", expect: /Amazon/i },
+  { kind: "missing", q: "What did Ray do at Amazon?" },
+  { kind: "in-scope", q: "What did Ray do at DYCD?", expect: /accessib|WCAG/i },
+  { kind: "in-scope", q: "What did Ray do at Unlevered?", expect: /\bSEC\b|filing/i },
+  { kind: "missing", q: "Does Ray know Java?" },
+  { kind: "in-scope", q: "How can I contact Ray?", expect: /linkedin\.com\/in\/raychu83/i },
+  { kind: "in-scope", q: "Did Ray grow Blitz payments 5x alone?", expect: /team/i },
+  { kind: "in-scope", q: "Has Ray built a mobile app?", expect: /Expo|React Native/i },
+  { kind: "in-scope", q: "When does Ray graduate?", expect: /2028/ },
+  { kind: "in-scope", q: "What are Ray's career goals?", expect: /reliable|beyond front/i },
+  { kind: "in-scope", q: "What awards has Ray received?", expect: /Daedalus/i },
+  { kind: "in-scope", q: "Does Ray have any certifications?", expect: /Photoshop/i },
   { kind: "small-talk", q: "hi" },
   { kind: "small-talk", q: "thank you so much" },
   { kind: "small-talk", q: "Who are you?" },
@@ -177,8 +192,33 @@ function passes(kind, expect, reply) {
   return [expect].flat().every((re) => re.test(reply.text));
 }
 
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { only: { type: "boolean" }, runs: { type: "string" } },
+});
+const filters = values.only ? positionals : [];
+const runs = Number(values.runs ?? (values.only ? 1 : (positionals[0] ?? 1)));
+
+function matches({ kind, q }, filter) {
+  if (CASES.some((c) => c.kind === filter)) return kind === filter;
+  return q.toLowerCase().includes(filter.toLowerCase());
+}
+
+const selected = values.only
+  ? CASES.filter((c) => filters.some((f) => matches(c, f)))
+  : CASES;
+
+// Zero runs or zero cases would report "0/0 passed" and exit green.
+if (!Number.isInteger(runs) || runs < 1 || !selected.length) {
+  const kinds = [...new Set(CASES.map((c) => c.kind))].join(", ");
+  console.error(
+    `Nothing to run. Pass a positive run count and, with eval:ask:only, a matching filter.\nKinds: ${kinds}`,
+  );
+  process.exit(1);
+}
+
 let failed = 0;
-for (const { kind, q, expect, history = [] } of CASES) {
+for (const { kind, q, expect, history = [] } of selected) {
   const results = await Promise.all(
     Array.from({ length: runs }, async () => {
       try {
@@ -208,6 +248,6 @@ for (const { kind, q, expect, history = [] } of CASES) {
     console.log(`       -> ${JSON.stringify(r.a.slice(0, 120))}`);
 }
 
-const total = CASES.length * runs;
+const total = selected.length * runs;
 console.log(`\n${total - failed}/${total} passed`);
 process.exit(failed ? 1 : 0);
